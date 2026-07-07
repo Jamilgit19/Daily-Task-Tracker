@@ -1,5 +1,8 @@
 import type { ComponentProps } from "react"
-import { twMerge } from "tailwind-merge"
+
+function cn(...classes: (string | undefined | null | false)[]) {
+  return classes.filter(Boolean).join(" ")
+}
 
 type Variant = "primary" | "secondary" | "ghost-destructive"
 
@@ -15,7 +18,7 @@ export function Button({
   return (
     <button
       {...props}
-      className={twMerge(
+      className={cn(
         "transition-colors rounded px-2 py-1 disabled:opacity-30 disabled:cursor-not-allowed",
         getVariantStyles(variant),
         className,
